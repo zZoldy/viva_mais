@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viva+ | Apoio a Pessoas Vivendo com HIV</title>
+  <meta name="description" content="Viva+ ajuda você a organizar consultas, exames e lembretes com segurança e informação acolhedora." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Navegação">
+      <div class="brand">
+        <span class="brand-mark">V+</span>
+        <div>
+          <strong>Viva+</strong>
+          <small>Apoio e organização</small>
+        </div>
+      </div>
+      <nav class="nav" role="navigation">
+        <a href="#/" data-route>Início</a>
+        <a href="#/auth/login" data-auth data-route>Entrar</a>
+        <a href="#/auth/register" data-auth data-route>Criar conta</a>
+        <hr />
+        <a href="#/app/dashboard" data-protected data-route>Hoje</a>
+        <a href="#/app/appointments" data-protected data-route>Consultas</a>
+        <a href="#/app/medications" data-protected data-route>Medicamentos</a>
+        <a href="#/app/calendar" data-protected data-route>Calendário</a>
+        <a href="#/app/exams" data-protected data-route>Exames</a>
+        <a href="#/app/education" data-route>Conteúdo</a>
+        <a href="#/app/settings" data-protected data-route>Configurações</a>
+        <hr />
+        <a href="#/terms" data-route>Termos</a>
+        <a href="#/privacy" data-route>Privacidade</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="ghost">Alternar tema</button>
+        <button id="logout-btn" class="ghost" hidden>Sair</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Bem-vindo(a) ao Viva+</h1>
+          <p id="page-subtitle">Organize seus cuidados com segurança, sem julgamentos.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="notify-btn" class="ghost">Notificações</button>
+          <div id="user-chip" class="user-chip" hidden>
+            <span id="user-name">Usuário</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <section id="route-home" data-view>
+          <div class="hero">
+            <div>
+              <span class="pill">Acolhimento, organização, privacidade</span>
+              <h2>Viva+ ajuda você a manter seus registros e rotina em dia.</h2>
+              <p>
+                Este sistema não fornece prescrição, dose ou orientação médica individual.
+                Para orientações personalizadas, procure seu serviço de saúde.
+              </p>
+              <div class="cta-group">
+                <a class="btn primary" href="#/auth/register">Criar conta</a>
+                <a class="btn secondary" href="#/auth/login">Entrar</a>
+              </div>
+            </div>
+            <div class="hero-card">
+              <h3>O que você encontra aqui</h3>
+              <ul class="list">
+                <li>Agenda de consultas com lembretes.</li>
+                <li>Registro de exames e comparação histórica.</li>
+                <li>Lembretes de medicamentos e check-in de tomada.</li>
+                <li>Conteúdo educativo com linguagem acolhedora.</li>
+                <li>Exportação e exclusão de dados.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="info-grid">
+            <div class="card">
+              <h3>Segurança em primeiro lugar</h3>
+              <p>Seus dados são criptografados localmente. Nenhuma informação é enviada para servidores neste MVP.</p>
+            </div>
+            <div class="card">
+              <h3>LGPD e autonomia</h3>
+              <p>Você controla consentimento, exportação e exclusão de dados a qualquer momento.</p>
+            </div>
+            <div class="card">
+              <h3>Apoio sem julgamento</h3>
+              <p>Uma linguagem acolhedora para apoiar sua rotina sem prescrições.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="route-login" data-view hidden>
+          <div class="form-card">
+            <h2>Entrar</h2>
+            <p>Use seu e-mail e senha cadastrados.</p>
+            <form id="login-form">
+              <label>E-mail
+                <input type="email" name="email" required />
+              </label>
+              <label>Senha
+                <input type="password" name="password" required />
+              </label>
+              <label class="inline">
+                <input type="checkbox" name="remember" />
+                Manter sessão ativa neste dispositivo
+              </label>
+              <button class="btn primary" type="submit">Entrar</button>
+              <div class="form-footer">
+                <a href="#/auth/forgot">Esqueci minha senha</a>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="route-register" data-view hidden>
+          <div class="form-card">
+            <h2>Criar conta</h2>
+            <p>Dados mínimos para começar a organizar sua rotina.</p>
+            <form id="register-form">
+              <label>Nome ou apelido (opcional)
+                <input type="text" name="name" />
+              </label>
+              <label>Quando iniciou o tratamento?
+                <input type="date" name="treatmentStart" />
+              </label>
+              <label>Quando iniciou as medicações?
+                <input type="date" name="medicationsStart" />
+              </label>
+              <label>E-mail
+                <input type="email" name="email" required />
+              </label>
+              <label>Senha
+                <input type="password" name="password" minlength="8" required />
+              </label>
+              <label class="inline">
+                <input type="checkbox" name="consent" required />
+                Concordo com a Política de Privacidade e o uso dos meus dados para organização pessoal.
+              </label>
+              <button class="btn primary" type="submit">Criar conta</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="route-forgot" data-view hidden>
+          <div class="form-card">
+            <h2>Recuperar senha</h2>
+            <p>Geraremos um token local para redefinição.</p>
+            <form id="forgot-form">
+              <label>E-mail
+                <input type="email" name="email" required />
+              </label>
+              <button class="btn primary" type="submit">Gerar token</button>
+            </form>
+            <div class="helper-box" id="reset-token-box" hidden>
+              <strong>Token gerado</strong>
+              <p>Copie o token abaixo e use na próxima tela.</p>
+              <code id="reset-token"></code>
+              <a class="btn secondary" href="#/auth/reset">Redefinir senha</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="route-reset" data-view hidden>
+          <div class="form-card">
+            <h2>Redefinir senha</h2>
+            <form id="reset-form">
+              <label>E-mail
+                <input type="email" name="email" required />
+              </label>
+              <label>Token
+                <input type="text" name="token" required />
+              </label>
+              <label>Nova senha
+                <input type="password" name="password" minlength="8" required />
+              </label>
+              <button class="btn primary" type="submit">Atualizar senha</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="route-dashboard" data-view hidden>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Hoje</h3>
+              <p>Lista de lembretes para hoje. Marque como realizado.</p>
+              <div id="today-list" class="stack"></div>
+            </div>
+            <div class="card">
+              <h3>Resumo rápido</h3>
+              <div class="stats">
+                <div>
+                  <span class="label">Consultas futuras</span>
+                  <strong id="stat-appointments">0</strong>
+                </div>
+                <div>
+                  <span class="label">Lembretes ativos</span>
+                  <strong id="stat-medications">0</strong>
+                </div>
+                <div>
+                  <span class="label">Exames registrados</span>
+                  <strong id="stat-exams">0</strong>
+                </div>
+              </div>
+              <div class="notice">
+                <p>O Viva+ não interpreta resultados clínicos. Consulte seu serviço de saúde.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Notificações</h3>
+            <div id="notification-center" class="stack"></div>
+          </div>
+        </section>
+
+        <section id="route-appointments" data-view hidden>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Agendar consulta</h3>
+              <form id="appointment-form">
+                <label>Título
+                  <input type="text" name="title" required />
+                </label>
+                <label>Local (opcional)
+                  <input type="text" name="location" />
+                </label>
+                <label>Data e hora
+                  <input type="datetime-local" name="datetime" required />
+                </label>
+                <label>Observações
+                  <textarea name="notes" rows="3"></textarea>
+                </label>
+                <label>Lembrete
+                  <select name="reminder">
+                    <option value="day">1 dia antes</option>
+                    <option value="2h">2 horas antes</option>
+                    <option value="30m">30 minutos antes</option>
+                    <option value="none">Sem lembrete</option>
+                  </select>
+                </label>
+                <button class="btn primary" type="submit">Salvar</button>
+              </form>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Lista semanal</h3>
+              <div id="weekly-list" class="stack"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Próximas consultas</h3>
+              <div id="appointments-list" class="stack"></div>
+              <button id="export-ics" class="btn secondary">Exportar .ics</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="route-calendar" data-view hidden>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Calendário mensal</h3>
+              <div class="filters">
+                <label>Filtro de período
+                  <select id="calendar-filter">
+                    <option value="0">Hoje</option>
+                    <option value="7">7 dias</option>
+                    <option value="30" selected>30 dias</option>
+                    <option value="all">Tudo</option>
+                  </select>
+                </label>
+              </div>
+              <div id="calendar-page" class="calendar"></div>
+            </div>
+            <div class="card">
+              <h3 id="calendar-day-title">Registros do dia</h3>
+              <div id="calendar-med-logs" class="stack"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Próximas consultas</h3>
+              <div id="calendar-appointments" class="stack"></div>
+            </div>
+            <div class="card">
+              <h3>Próximos exames</h3>
+              <div id="calendar-exams" class="stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="route-medications" data-view hidden>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Novo medicamento</h3>
+              <form id="medication-form">
+                <label>Nome
+                  <input type="text" name="name" required />
+                </label>
+                <label>Forma (ex: comprimido)
+                  <input type="text" name="form" />
+                </label>
+                <label>Quantidade de comprimidos (estoque)
+                  <input type="number" name="stock" min="0" required />
+                </label>
+                <label>Horários (separe por vírgula, ex: 08:00, 20:00)
+                  <input type="text" name="times" required />
+                </label>
+                <label>Período recomendado
+                  <select name="period">
+                    <option value="manha">Manhã</option>
+                    <option value="tarde">Tarde</option>
+                    <option value="noite">Noite</option>
+                    <option value="flexivel">Flexível</option>
+                  </select>
+                </label>
+                <label>Tempo de consumo
+                  <input type="text" name="duration" placeholder="Ex: indeterminado" />
+                </label>
+                <label>Dias da semana
+                  <select name="days" multiple>
+                    <option value="1">Seg</option>
+                    <option value="2">Ter</option>
+                    <option value="3">Qua</option>
+                    <option value="4">Qui</option>
+                    <option value="5">Sex</option>
+                    <option value="6">Sáb</option>
+                    <option value="0">Dom</option>
+                  </select>
+                </label>
+                <label>Observações
+                  <textarea name="notes" rows="3"></textarea>
+                </label>
+                <button class="btn primary" type="submit">Adicionar</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Medicamentos ativos</h3>
+              <div id="medications-list" class="stack"></div>
+              <button id="export-medications" class="btn secondary">Exportar histórico</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Registro de adesão</h3>
+            <div class="filters">
+              <label>Período
+                <select id="med-log-filter">
+                  <option value="7">Últimos 7 dias</option>
+                  <option value="30" selected>Últimos 30 dias</option>
+                  <option value="90">Últimos 90 dias</option>
+                  <option value="all">Tudo</option>
+                </select>
+              </label>
+            </div>
+            <div id="medication-logs" class="stack"></div>
+          </div>
+        </section>
+
+        <section id="route-exams" data-view hidden>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Novo exame</h3>
+              <form id="exam-form">
+                <label>Tipo
+                  <select name="type" required>
+                    <option value="carga_viral">Carga viral</option>
+                    <option value="cd4">CD4</option>
+                    <option value="hemograma">Hemograma</option>
+                    <option value="outros">Outros</option>
+                  </select>
+                </label>
+                <label>Data da coleta
+                  <input type="date" name="date" required />
+                </label>
+                <label>Laboratório (opcional)
+                  <input type="text" name="lab" />
+                </label>
+                <label>Observações
+                  <textarea name="notes" rows="3"></textarea>
+                </label>
+                <div id="exam-values"></div>
+                <label>Arquivo (PDF ou imagem, até 5MB)
+                  <input type="file" name="file" accept="application/pdf,image/*" />
+                </label>
+                <button class="btn primary" type="submit">Salvar exame</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Histórico</h3>
+              <div class="filters">
+                <label>Período
+                  <select id="exam-filter">
+                    <option value="all">Tudo</option>
+                    <option value="180">Últimos 6 meses</option>
+                    <option value="365">Último ano</option>
+                  </select>
+                </label>
+              </div>
+              <div id="exams-list" class="stack"></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Comparação histórica</h3>
+            <canvas id="exam-chart" height="160"></canvas>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data</th>
+                    <th>Tipo</th>
+                    <th>Valores</th>
+                  </tr>
+                </thead>
+                <tbody id="exam-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="route-education" data-view hidden>
+          <div class="card">
+            <h3>Conteúdo educativo</h3>
+            <p>Informações gerais, sem prescrição. Procure seu serviço de saúde para orientações personalizadas.</p>
+            <div id="education-content" class="stack"></div>
+          </div>
+        </section>
+
+        <section id="route-settings" data-view hidden>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Preferências</h3>
+              <form id="settings-form">
+                <label>Fuso horário
+                  <input type="text" name="timezone" placeholder="America/Sao_Paulo" />
+                </label>
+                <label>Notificações por e-mail (MVP local)
+                  <select name="emailNotifications">
+                    <option value="off">Desativadas</option>
+                    <option value="on">Ativadas</option>
+                  </select>
+                </label>
+                <label>Idioma
+                  <select name="locale">
+                    <option value="pt-BR">Português (Brasil)</option>
+                    <option value="en-US">English (structure only)</option>
+                  </select>
+                </label>
+                <button class="btn primary" type="submit">Salvar</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Segurança</h3>
+              <form id="twofa-form">
+                <label class="inline">
+                  <input type="checkbox" name="enable2fa" />
+                  Habilitar 2FA (TOTP)
+                </label>
+                <button class="btn secondary" type="submit">Atualizar 2FA</button>
+                <div id="twofa-secret" class="helper-box" hidden></div>
+              </form>
+              <form id="password-form">
+                <h4>Alterar senha</h4>
+                <label>Senha atual
+                  <input type="password" name="current" required />
+                </label>
+                <label>Nova senha
+                  <input type="password" name="next" minlength="8" required />
+                </label>
+                <button class="btn secondary" type="submit">Atualizar senha</button>
+              </form>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <h3>LGPD e dados</h3>
+              <button id="export-json" class="btn secondary">Exportar meus dados (JSON)</button>
+              <button id="export-csv" class="btn secondary">Exportar registros (CSV)</button>
+            </div>
+            <div class="card danger">
+              <h3>Excluir conta</h3>
+              <p>Remove todos os dados locais deste dispositivo.</p>
+              <button id="delete-account" class="btn danger">Excluir conta</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="route-terms" data-view hidden>
+          <div class="card">
+            <h3>Termos de uso</h3>
+            <p>Este MVP é um aplicativo de organização pessoal. Não substitui acompanhamento profissional.</p>
+            <ul class="list">
+              <li>Não fornecemos prescrição ou dose de medicamentos.</li>
+              <li>Dados ficam armazenados localmente no seu navegador.</li>
+              <li>Você pode exportar ou excluir seus dados quando quiser.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="route-privacy" data-view hidden>
+          <div class="card">
+            <h3>Política de privacidade</h3>
+            <p>Seus dados são criptografados localmente e não são enviados para servidores neste MVP.</p>
+            <ul class="list">
+              <li>Coletamos apenas dados necessários para organização.</li>
+              <li>Consentimento explícito é exigido na criação de conta.</li>
+              <li>Logs de auditoria não incluem dados sensíveis.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn secondary">Cancelar</button>
+        <button id="modal-confirm" class="btn danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
